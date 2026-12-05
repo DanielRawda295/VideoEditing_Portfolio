@@ -304,5 +304,21 @@ export const projects = [
     "video": "assets/videos/logoreveal6.mp4",
     "poster": "assets/thumbnails/logoreveal6.webp",
     "source": "LogoReveal6.mp4"
+  },
+  {
+    "id": "ugc3",
+    "title": "UGC / Water dispenser demo",
+    "category": "UGC",
+    "description": "A presenter-led demo of water dispenser cleaning tablets, with close-ups and Arabic captions.",
+    "techniques": [
+      "Captions",
+      "Product demonstration"
+    ],
+    "duration": 61.719,
+    "width": 1080,
+    "height": 1920,
+    "video": "assets/videos/ugc3.mp4",
+    "poster": "assets/thumbnails/ugc3.webp",
+    "source": "ugc3.mp4"
   }
 ];

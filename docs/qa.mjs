@@ -21,9 +21,9 @@ try {
   await page.goto(base, {waitUntil:'domcontentloaded'});
   await page.waitForSelector('.project-card');
   await page.waitForTimeout(2200);
-  assert.equal(await page.locator('.project-card').count(),19);
+  assert.equal(await page.locator('.project-card').count(),20);
   await page.screenshot({path:'docs/qa-desktop.png'});
-  passed('Gallery contains all 19 actual projects');
+  passed('Gallery contains all 20 actual projects');
   console.log('Hero type metrics',await page.locator('h1').evaluate(h=>({width:h.clientWidth,font:getComputedStyle(h).fontSize,lines:[...h.querySelectorAll('.line>span')].map(s=>{const r=document.createRange();r.selectNodeContents(s);return r.getBoundingClientRect().width;})})));
   assert.equal(await page.locator('.hero-screen>img').evaluate(image => image.complete && image.naturalWidth > 0),true);
   await page.locator('.portrait-wrap').scrollIntoViewIfNeeded();
@@ -32,7 +32,7 @@ try {
   const download = await page.request.get(base+'/assets/documents/daniel-rawda-resume.pdf');
   assert.equal(download.status(),200); assert((await download.body()).subarray(0,4).toString()==='%PDF');
   passed('Portrait, hero poster and real PDF load successfully');
-  const counts = {'Entertainment':9,'Promotional':1,'Fitness':1,'Logo animation':6,'UGC':2};
+  const counts = {'Entertainment':9,'Promotional':1,'Fitness':1,'Logo animation':6,'UGC':3};
   for (const [category,count] of Object.entries(counts)) {
     await page.locator(`[data-filter="${category}"]`).click();
     assert.equal(await page.locator('.project-card').count(),count);
@@ -54,7 +54,7 @@ try {
   assert.equal(await page.locator('.project-open').first().evaluate(button=>button===document.activeElement),true);
   passed('Dialog plays, navigates, contains focus, closes with Escape and restores focus');
   // Load, play and seek every delivery video, independent of the gallery's visual layout.
-  for (let i=0;i<19;i++) {
+  for (let i=0;i<20;i++) {
     await page.locator('.project-open').nth(i).click();
     await page.waitForFunction(() => { const video=document.querySelector('#dialog-video');return video.readyState>=2 && video.currentTime>.05; },null,{timeout:15000});
     const metadata=await page.locator('#dialog-video').evaluate(async video=>{
@@ -68,7 +68,7 @@ try {
     results.playback.push(metadata);
     await page.keyboard.press('Escape');
   }
-  passed('All 19 videos decode, play and seek near the end without a media error');
+  passed('All 20 videos decode, play and seek near the end without a media error');
   await page.locator('#showreel').scrollIntoViewIfNeeded();
   await page.locator('.featured-play').click();
   await page.waitForFunction(()=>document.querySelector('#featured-video').currentTime>.1);
