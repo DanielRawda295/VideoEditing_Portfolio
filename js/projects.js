@@ -320,5 +320,21 @@ export const projects = [
     "video": "assets/videos/ugc3.mp4",
     "poster": "assets/thumbnails/ugc3.webp",
     "source": "ugc3.mp4"
+  },
+  {
+    "id": "ugc4",
+    "title": "UGC / Holiday candle demo",
+    "category": "UGC",
+    "description": "A vertical product demo featuring a holiday candle arrangement and on-screen captions.",
+    "techniques": [
+      "Captions",
+      "Product demonstration"
+    ],
+    "duration": 26.679002,
+    "width": 1080,
+    "height": 1920,
+    "video": "assets/videos/ugc4.mp4",
+    "poster": "assets/thumbnails/ugc4.webp",
+    "source": "ugc4.mp4"
   }
 ];
